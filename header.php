@@ -154,7 +154,7 @@ session_start();
 								  <div class="dropdownn-content">
 								  	<a href="admin/login.php" ><i class="fa fa-user" aria-hidden="true" ></i>Admin</a>
                                     <a href="signin_form.php"><i class="fa fa-sign-in" aria-hidden="true" ></i>Login</a>
-                                    <a href="signup_form.php"><i class="fa fa-user-plus" aria-hidden="true"></i>Register</a>
+                                    <a href="new_signup.php"><i class="fa fa-user-plus" aria-hidden="true"></i>Register</a>
                                     
                                   </div>
                                 </div>';

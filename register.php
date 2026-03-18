@@ -6,94 +6,45 @@ if (isset($_POST["f_name"])) {
 	$f_name = mysqli_real_escape_string($con, trim($_POST["f_name"]));
 	$l_name = mysqli_real_escape_string($con, trim($_POST["l_name"]));
 	$email = mysqli_real_escape_string($con, trim($_POST['email']));
-	$password = mysqli_real_escape_string($con, $_POST['password']);
-	$repassword = mysqli_real_escape_string($con, $_POST['repassword']);
+	$password = mysqli_real_escape_string($con, trim($_POST['password']));
+	$repassword = mysqli_real_escape_string($con, trim($_POST['repassword']));
 	$mobile = mysqli_real_escape_string($con, trim($_POST['mobile']));
 	$address1 = mysqli_real_escape_string($con, trim($_POST['address1']));
 	$address2 = mysqli_real_escape_string($con, trim($_POST['address2']));
-	$name = "/^[a-zA-Z ]+$/";
 	$number = "/^[0-9]+$/";
 
 if(empty($f_name) || empty($l_name) || empty($email) || empty($password) || empty($repassword) ||
 	empty($mobile) || empty($address1) || empty($address2)){
-		
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a><b>PLease Fill all fields..!</b>
-			</div>
-		";
-		exit();
-	} else {
-		if(!preg_match($name,$f_name)){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>this $f_name is not valid..!</b>
-			</div>
-		";
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Please fill all fields!</b></div>";
 		exit();
 	}
-	if(!preg_match($name,$l_name)){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>this $l_name is not valid..!</b>
-			</div>
-		";
+	
+	if(strlen($f_name) < 2){
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>First name must be at least 2 characters.</b></div>";
+		exit();
+	}
+	if(strlen($l_name) < 2){
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Last name must be at least 2 characters.</b></div>";
 		exit();
 	}
 	if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>this $email is not valid..!</b>
-			</div>
-		";
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Invalid email address.</b></div>";
 		exit();
 	}
-	if(strlen($password) < 9 ){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>Password is weak</b>
-			</div>
-		";
-		exit();
-	}
-	if(strlen($repassword) < 9 ){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>Password is weak</b>
-			</div>
-		";
+	if(strlen($password) < 6 ){
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Password must be at least 6 characters.</b></div>";
 		exit();
 	}
 	if($password != $repassword){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>password is not same</b>
-			</div>
-		";
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Passwords do not match.</b></div>";
 		exit();
 	}
 	if(!preg_match($number,$mobile)){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>Mobile number $mobile is not valid</b>
-			</div>
-		";
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Mobile number must contain only digits.</b></div>";
 		exit();
 	}
-	if(!(strlen($mobile) == 10)){
-		echo "
-			<div class='alert alert-warning'>
-				<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>
-				<b>Mobile number must be 10 digit</b>
-			</div>
-		";
+	if(strlen($mobile) < 10 || strlen($mobile) > 15){
+		echo "<div class='alert alert-warning'><a href='#' class='close' data-dismiss='alert'>&times;</a><b>Mobile number must be 10-15 digits.</b></div>";
 		exit();
 	}
 	//existing email address in our database
@@ -115,9 +66,9 @@ if(empty($f_name) || empty($l_name) || empty($email) || empty($password) || empt
 	} else {
 		
 		$sql = "INSERT INTO `user_info` 
-		(`user_id`, `first_name`, `last_name`, `email`, 
+		(`first_name`, `last_name`, `email`, 
 		`password`, `mobile`, `address1`, `address2`) 
-		VALUES (NULL, '$f_name', '$l_name', '$email', 
+		VALUES ('$f_name', '$l_name', '$email', 
 		'$password', '$mobile', '$address1', '$address2')";
 		$run_query = mysqli_query($con,$sql);
 		if($run_query){
